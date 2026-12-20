@@ -15,6 +15,47 @@ For now, development will focus on a test case involving
 retrieving 100 music files and their associated metadata at
 a time from a specific Internet Archive playlist.
 
+### Item Filtering Rules
+
+The initial test uses the **78 RPMs and Cylinder Recordings**
+collection filtered to **1925**, corresponding to the search
+`collection:78rpm AND year:1925`. [Source collection](https://archive.org/details/78rpm?and%5B%5D=year%3A%221925%22)
+
+- Each accepted item must contain **one song**.
+- Multiple files or versions of that same song are acceptable,
+  including raw and cleaned-up recordings and different audio formats.
+- Reject items containing multiple different songs, such as collections
+  or compilations.
+- Every accepted item must have an accompanying record image or artwork.
+  Generated thumbnails, waveforms, and spectrograms alone do not satisfy
+  this requirement. Reject items without a qualifying image.
+
+The following examples define the intended filtering behavior.
+
+- **Accept** Glen Oswald's *Feelin' Kind O' Blue*. Its raw and
+  cleaned-up recordings are versions of the same song, and it has a
+  record image. [Archive item](https://archive.org/details/GlenOswaldHisOrchFeelinKindOBlue)
+- **Reject** *Johnny Marvin Collection 1925–1935*. It contains many
+  different songs. [Archive item](https://archive.org/details/JohnnyMarvinCollection1925-1935)
+- **Accept** *Tokio Blues*. It contains one song and has a record
+  image. [Archive item](https://archive.org/details/78_tokio-blues_ace-brigode-and-his-14-virginians-irving-berlin_gbia0083034b)
+- **Reject** *Charleston (Fox Trot)* at `charleston1925`. It lacks a
+  qualifying record image or artwork. [Archive item](https://archive.org/details/charleston1925)
+
+### Metadata Test
+
+Run `python3 download_1925_metadata.py` to save metadata for 100
+qualifying items in `downloads/test_1925_metadata/`. Each JSON file
+uses the item's exact Archive identifier followed by `.json`.
+This operation downloads metadata only and checks image availability
+through the item's file list.
+
+The current script groups audio derivatives by their source files and
+compares titles and recognizable transfer labels. It skips ambiguous
+items and requires an available MP3. Its decisions rely on metadata,
+so incorrectly labelled audio or images can still pass. Human review
+is needed to confirm the actual contents.
+
 ### ETL Workflow
 
 1. **Extract metadata and images**
