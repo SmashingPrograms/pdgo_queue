@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDGo Queue — Metadata</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/vendor/htmx-2.0.11.min.js"></script>
+  <script defer src="/ui.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="/">PDGo<span> / Queue</span></a><span class="local">Local workspace</span></header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Internet Archive · 78 RPM collection</p>
+      <h1>A century of sound.<br><em>Start with the records.</em></h1>
+      <p class="lede">Collect metadata for 100 recordings from 1925, ready for review.</p>
+    </section>
+    <div class="workspace">
+      <aside aria-label="Selection rules">
+        <h2>The selection</h2>
+        <dl><dt>Collection</dt><dd>78 RPMs and Cylinder Recordings</dd><dt>Year</dt><dd>1925</dd><dt>Batch</dt><dd>100 accepted items</dd><dt>Output</dt><dd>JSON metadata</dd></dl>
+        <h3>What qualifies</h3>
+        <ul class="rules"><li>One song per item</li><li>Raw and cleaned versions allowed</li><li>Record image or artwork required</li><li>MP3 listed in the item</li></ul>
+        <p class="hint">Collections of different songs and items with only generated thumbnails or waveforms are skipped.</p>
+        <a href="https://archive.org/details/78rpm?and%5B%5D=year%3A%221925%22" target="_blank" rel="noreferrer">View source collection</a>
+        <p class="review-note">Selection relies on Archive metadata. Review the records to confirm their contents.</p>
+      </aside>
+      <div>
+        <p id="connection-error" role="alert" hidden>The request failed. Check that the local server is running, then refresh to reconnect.</p>
+        <section id="job" hx-get="/status" hx-trigger="load" hx-swap="outerHTML"><p>Loading saved metadata…</p></section>
+        <noscript>Enable JavaScript to start and monitor a metadata run.</noscript>
+      </div>
+    </div>
+  </main>
+  <footer>Saved to <code>downloads/test_1925_metadata/</code></footer>
+</body>
+</html>

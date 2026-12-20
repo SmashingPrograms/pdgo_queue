@@ -56,6 +56,32 @@ items and requires an available MP3. Its decisions rely on metadata,
 so incorrectly labelled audio or images can still pass. Human review
 is needed to confirm the actual contents.
 
+### Local Metadata Interface
+
+The HTMX interface runs on a local Express server written in TypeScript.
+It starts the existing Python downloader and shows accepted-item progress,
+skipped items, run activity, and links to saved JSON files.
+This initial interface supports the fixed 100-item 1925 metadata operation.
+
+Install Node.js 24 or later and Python 3, then run these commands from
+`pdgo_queue`.
+
+```sh
+npm install
+npm start
+```
+
+Open http://127.0.0.1:3000 and select **Download 100 metadata files**.
+The page updates while the job runs. Repeated clicks or multiple browser
+tabs share one active job. Existing metadata is reused by the downloader.
+Keep the server running until the job finishes.
+
+Metadata is saved in `downloads/test_1925_metadata/`, and each run's
+activity is saved in `logs/`. Both directories are ignored by Git.
+Restarting the server resets its progress display, while saved metadata
+and activity logs remain available on disk. Run `npm run check` to check
+the TypeScript code.
+
 ### ETL Workflow
 
 1. **Extract metadata and images**
